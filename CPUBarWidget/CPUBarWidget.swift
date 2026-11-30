@@ -54,7 +54,7 @@ public final class CPUBarWidget: NSObject, DockyWidgetPlugin {
     public var displayName: String { "CPU Bar" }
     public var systemImageName: String { "cpu" }
     public var author: String { "VectorFlight" }
-    public var version: String { "1.0.0" }
+    public var version: String { "1.1.0" }
 
     public var defaultSpanValue: Int { 1 }
     public var supportedSpanValues: [NSNumber] { [1, 2] }
@@ -66,6 +66,7 @@ public final class CPUBarWidget: NSObject, DockyWidgetPlugin {
 
     public func makeView(cornerRadius: Double, renderedSpanValue: Int, isWithinStack: Bool,
                          isExpanded: Bool, isExpandedPreviewOpen: Bool) -> NSView {
-        BarMeterView(symbolName: "cpu", name: "CPU", source: CPULoadSource(), interval: 1.0, cornerRadius: cornerRadius)
+        BarMeterView(symbolName: "cpu", name: "CPU", source: CPULoadSource(), interval: 1.0, cornerRadius: cornerRadius,
+                     onClick: { ActivityMonitor.open(tab: .cpu) })
     }
 }

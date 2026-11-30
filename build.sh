@@ -6,7 +6,7 @@ cd "${0:A:h}"
 
 OUT=build
 MIN_MACOS=14.0
-VERSION=1.0.0   # keep in sync with `version` in each widget class
+VERSION=1.1.0   # keep in sync with `version` in each widget class
 rm -rf "$OUT"
 mkdir -p "$OUT"
 

@@ -23,6 +23,7 @@ final class BarMeterView: NSView {
     private let source: MeterSource
     private let interval: TimeInterval
     private let cornerRadius: CGFloat
+    private let onClick: () -> Void
 
     private var reading = MeterReading(fraction: 0, valueText: "–", detail: "")
     private var timer: Timer?
@@ -30,12 +31,15 @@ final class BarMeterView: NSView {
     /// - Parameters:
     ///   - symbolName: SF Symbol drawn as the widget's icon.
     ///   - name: Spoken by VoiceOver in place of a visible label.
-    init(symbolName: String, name: String, source: MeterSource, interval: TimeInterval, cornerRadius: CGFloat) {
+    ///   - onClick: Runs on a click or a VoiceOver press.
+    init(symbolName: String, name: String, source: MeterSource, interval: TimeInterval, cornerRadius: CGFloat,
+         onClick: @escaping () -> Void) {
         self.symbolName = symbolName
         self.name = name
         self.source = source
         self.interval = interval
         self.cornerRadius = cornerRadius
+        self.onClick = onClick
         super.init(frame: NSRect(x: 0, y: 0, width: 64, height: 64))
         wantsLayer = true
         setAccessibilityElement(true)
@@ -60,6 +64,22 @@ final class BarMeterView: NSView {
         t.tolerance = interval * 0.1
         RunLoop.main.add(t, forMode: .common)
         timer = t
+    }
+
+    // MARK: Click
+
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    // Overridden so the press is not passed up; the action runs on mouseUp.
+    override func mouseDown(with event: NSEvent) {}
+
+    override func mouseUp(with event: NSEvent) {
+        if bounds.contains(convert(event.locationInWindow, from: nil)) { onClick() }
+    }
+
+    override func accessibilityPerformPress() -> Bool {
+        onClick()
+        return true
     }
 
     private func tick() {
